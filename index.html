@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Голосовой задачник</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <h1>Голосовой задачник</h1>
+      <p>Добавляйте задачи голосом и управляйте стадиями: <strong>Нужно сделать</strong>, <strong>В работе</strong>, <strong>Готово</strong>.</p>
+    </header>
+
+    <main class="container">
+      <section class="controls" aria-label="Управление задачами">
+        <form id="task-form" class="task-form">
+          <label for="task-input">Новая задача</label>
+          <div class="task-input-row">
+            <input id="task-input" name="task" type="text" placeholder="Например: Подготовить отчёт" required />
+            <button type="submit">Добавить</button>
+          </div>
+        </form>
+
+        <div class="voice-controls">
+          <button id="voice-btn" type="button">🎤 Начать слушать</button>
+          <p id="voice-status" role="status" aria-live="polite">Голосовое управление выключено.</p>
+          <div class="voice-hint">
+            <p><strong>Примеры команд:</strong></p>
+            <ul>
+              <li>«создай задачу купить продукты»</li>
+              <li>«перемести купить продукты в работу»</li>
+              <li>«заверши задачу купить продукты»</li>
+              <li>«удали задачу купить продукты»</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="board" aria-label="Стадии задач">
+        <article class="column" data-stage="todo">
+          <h2>Нужно сделать</h2>
+          <ul id="todo-list" class="task-list"></ul>
+        </article>
+
+        <article class="column" data-stage="in_progress">
+          <h2>В работе</h2>
+          <ul id="in_progress-list" class="task-list"></ul>
+        </article>
+
+        <article class="column" data-stage="done">
+          <h2>Готово</h2>
+          <ul id="done-list" class="task-list"></ul>
+        </article>
+      </section>
+    </main>
+
+    <template id="task-item-template">
+      <li class="task-item">
+        <span class="task-title"></span>
+        <div class="task-actions">
+          <select class="stage-select" aria-label="Изменить стадию задачи">
+            <option value="todo">Нужно сделать</option>
+            <option value="in_progress">В работе</option>
+            <option value="done">Готово</option>
+          </select>
+          <button class="delete-btn" type="button">Удалить</button>
+        </div>
+      </li>
+    </template>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
